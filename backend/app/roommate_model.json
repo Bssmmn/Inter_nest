@@ -1,0 +1,39 @@
+{
+  "version": "logistic-regression-1",
+  "trained_on": "Shafranek (2021) survey of US college students, not InterNest users",
+  "agreement": {
+    "train": 0.6711,
+    "validation": 0.6914,
+    "test": 0.6488
+  },
+  "bedtime_scale": 1.824552894443761,
+  "weights": {
+    "cleanliness=Not at all clean and tidy": -0.5827904204748581,
+    "cleanliness=Somewhat clean and tidy": 0.18873388294379356,
+    "cleanliness=Very clean and tidy": 0.39405653753106484,
+    "bedtime=1 am": -0.08031250151700978,
+    "bedtime=11 pm": 0.030734632758293964,
+    "bedtime=9 pm": 0.049577868758715726,
+    "hobby=Cars & auto mechanics": -0.24801786111938293,
+    "hobby=Doing yoga": 0.09037134065346918,
+    "hobby=Hunting and fishing": -0.22864880586415112,
+    "hobby=Playing golf": 0.018578794741947867,
+    "hobby=Shopping": 0.12977170512518596,
+    "hobby=Swimming": 0.007592112355731131,
+    "hobby=Theatre/performing arts": -0.09245301963330471,
+    "hobby=Visiting farmers markets": 0.054928459608518505,
+    "hobby=Watching foreign films": 0.10124177680912311,
+    "hobby=Watching sports": 0.1666354973228627,
+    "music=Classic rock": 0.15420700713680008,
+    "music=Country music": -0.23186572674483388,
+    "music=Electronic": -0.09108161121397831,
+    "music=Hip-hop": 0.1274081954827325,
+    "music=Jazz": 0.041332135339279714,
+    "social=Likes to go to parties on weekends": 0.05499497655666355,
+    "social=Likes to stay in on weekends": -0.05499497655666355,
+    "shared_hobby": 0.08826507052804224,
+    "same_music": 0.14294577061685565,
+    "same_weekend": 0.4508867151227126,
+    "bedtime_closeness": 0.5848347372491436
+  }
+}

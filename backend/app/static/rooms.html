@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a room - InterNest</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">InterNest</a>
+    <nav>
+      <a href="/find">Find a roommate</a>
+      <a href="/rooms">Find a room</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <section class="band">
+    <h1>Find a room</h1>
+    <p>Homes for women and homes for men are always separate.</p>
+    <a class="button" href="/rooms/new">Add a room</a>
+  </section>
+
+  <form id="form">
+    <p><label>I am a
+      <select name="gender">
+        <option value="woman">Woman</option>
+        <option value="man">Man</option>
+      </select>
+    </label></p>
+    <p><label>City
+      <select name="city" id="city">
+        <option>Almaty</option>
+        <option>Astana</option>
+      </select>
+    </label></p>
+    <p><label>District
+      <select name="district" id="district">
+        <option value="">All districts</option>
+      </select>
+    </label></p>
+    <p><label>Room type
+      <select name="room_type">
+        <option value="">All types</option>
+        <option>Private room</option>
+        <option>Shared room</option>
+        <option>Whole flat</option>
+      </select>
+    </label></p>
+    <p><label>Highest price, ₸ a month
+      <input name="max_rent" type="number" min="1" placeholder="No limit">
+    </label></p>
+    <p><label>I move in on
+      <input name="move_in" type="date">
+    </label></p>
+    <button>Search</button>
+  </form>
+
+  <main>
+    <h2 id="message"></h2>
+    <div id="rooms"></div>
+  </main>
+
+  <footer>Prototype. Some rooms are made up.</footer>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/districts.js"></script>
+  <script src="/static/rooms.js"></script>
+</body>
+</html>

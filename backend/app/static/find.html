@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a roommate - InterNest</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">InterNest</a>
+    <nav>
+      <a href="/find">Find a roommate</a>
+      <a href="/rooms">Find a room</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <section class="band">
+    <h1>How do you live?</h1>
+    <p>There are no wrong answers. Honest ones give better matches.</p>
+  </section>
+
+  <form id="form">
+    <h2>Your plans</h2>
+    <p><label>I am a
+      <select name="gender">
+        <option value="woman">Woman</option>
+        <option value="man">Man</option>
+      </select>
+    </label></p>
+    <p><label>City
+      <select name="city">
+        <option>Almaty</option>
+        <option>Astana</option>
+      </select>
+    </label></p>
+    <p><label>Lowest budget, ₸ a month <input name="budget_min" type="number" value="80000" required></label></p>
+    <p><label>Highest budget, ₸ a month <input name="budget_max" type="number" value="160000" required></label></p>
+    <p><label>Move in from <input name="move_in_from" type="date" value="2027-01-10" required></label></p>
+    <p><label>Move in until <input name="move_in_to" type="date" value="2027-02-28" required></label></p>
+    <p><label>Shortest stay, months <input name="stay_months_min" type="number" value="3" required></label></p>
+    <p><label>Longest stay, months <input name="stay_months_max" type="number" value="10" required></label></p>
+
+    <h2>House rules</h2>
+    <p><label><input name="smokes" type="checkbox"> I smoke</label></p>
+    <p><label><input name="accepts_smoking" type="checkbox"> I can live with a smoker</label></p>
+    <p><label><input name="has_pets" type="checkbox"> I have a pet</label></p>
+    <p><label><input name="accepts_pets" type="checkbox" checked> I can live with a pet</label></p>
+
+    <h2>Your habits</h2>
+    <p><label>How clean are you?
+      <select name="cleanliness">
+        <option value="1">1 - not clean at all</option>
+        <option value="2">2</option>
+        <option value="3">3 - somewhat clean</option>
+        <option value="4" selected>4</option>
+        <option value="5">5 - very clean</option>
+      </select>
+    </label></p>
+    <p><label>Bedtime
+      <select name="bedtime_hour">
+        <option value="21">9 pm</option>
+        <option value="22">10 pm</option>
+        <option value="23" selected>11 pm</option>
+        <option value="24">Midnight</option>
+        <option value="25">1 am</option>
+        <option value="26">2 am or later</option>
+      </select>
+    </label></p>
+    <p><label>Weekends
+      <select name="weekend">
+        <option value="Likes to stay in on weekends">I like to stay in</option>
+        <option value="Likes to go to parties on weekends">I like to go to parties</option>
+      </select>
+    </label></p>
+    <p><label>Music
+      <select name="music">
+        <option>Jazz</option>
+        <option>Pop</option>
+        <option>Hip-hop</option>
+        <option>Electronic</option>
+        <option>Classic rock</option>
+        <option>Heavy metal</option>
+        <option>Country music</option>
+        <option>Other</option>
+      </select>
+    </label></p>
+
+    <h2>Your hobbies</h2>
+    <p><label><input name="hobbies" type="checkbox" value="Shopping" checked> Shopping</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Swimming" checked> Swimming</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Watching sports"> Watching sports</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Watching foreign films"> Watching foreign films</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Theatre/performing arts"> Theatre</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Doing yoga"> Yoga</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Playing golf"> Golf</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Visiting farmers markets"> Farmers markets</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Cars &amp; auto mechanics"> Cars</label></p>
+    <p><label><input name="hobbies" type="checkbox" value="Hunting and fishing"> Hunting and fishing</label></p>
+
+    <button>See my matches</button>
+  </form>
+
+  <footer>Prototype with made-up students.</footer>
+
+  <script src="/static/app.js"></script>
+  <script>
+    const form = document.getElementById('form');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const data = new FormData(form);
+      const answers = Object.fromEntries(data);
+      answers.hobbies = data.getAll('hobbies');
+      for (const name of ['smokes', 'accepts_smoking', 'has_pets', 'accepts_pets']) {
+        answers[name] = data.has(name);
+      }
+
+      sessionStorage.setItem('answers', JSON.stringify(answers));
+      location.href = '/results';
+    });
+  </script>
+</body>
+</html>

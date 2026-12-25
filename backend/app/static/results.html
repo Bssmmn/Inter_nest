@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your matches - InterNest</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">InterNest</a>
+    <nav>
+      <a href="/find">Find a roommate</a>
+      <a href="/rooms">Find a room</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 id="title">Finding your matches...</h1>
+    <p id="message"></p>
+
+    <div class="results">
+      <div id="people"></div>
+      <section id="details" hidden>
+        <img id="bird" src="/static/bird.svg" alt="">
+        <h2 id="name"></h2>
+        <p><span id="words"></span> <span id="university"></span></p>
+        <h3>Why you fit</h3>
+        <ul id="good"></ul>
+        <h3>Good to know</h3>
+        <ul id="different"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>Prototype with made-up students.</footer>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/results.js"></script>
+</body>
+</html>

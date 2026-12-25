@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a room - InterNest</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">InterNest</a>
+    <nav>
+      <a href="/find">Find a roommate</a>
+      <a href="/rooms">Find a room</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <section class="band">
+    <h1>Add a room</h1>
+    <p>Do not write the exact address or your phone number. Everyone can see this.</p>
+  </section>
+
+  <form id="form">
+    <h2>The home</h2>
+    <p><label>This home is for
+      <select name="gender">
+        <option value="woman">Women</option>
+        <option value="man">Men</option>
+      </select>
+    </label></p>
+    <p><label>City
+      <select name="city" id="city">
+        <option>Almaty</option>
+        <option>Astana</option>
+      </select>
+    </label></p>
+    <p><label>District
+      <select name="district" id="district"></select>
+    </label></p>
+    <p><label>Room type
+      <select name="room_type">
+        <option>Private room</option>
+        <option>Shared room</option>
+        <option>Whole flat</option>
+      </select>
+    </label></p>
+
+    <h2>Price and dates</h2>
+    <p><label>Price, ₸ a month
+      <input name="rent" type="number" min="1" max="5000000" required>
+    </label></p>
+    <p><label>Deposit, ₸
+      <input name="deposit" type="number" min="0" max="5000000" value="0" required>
+    </label></p>
+    <p><label>Free from
+      <input name="available_from" type="date" required>
+    </label></p>
+    <p><label>Shortest stay, months
+      <input name="min_stay_months" type="number" min="1" max="24" value="3" required>
+    </label></p>
+    <p><label>Free places
+      <input name="places" type="number" min="1" max="10" value="1" required>
+    </label></p>
+    <p><label><input name="utilities_included" type="checkbox"> Water, heating and electricity are included</label></p>
+
+    <h2>Describe it</h2>
+    <p class="wide"><label>Short title
+      <input name="title" type="text" minlength="3" maxlength="80" required>
+    </label></p>
+    <p class="wide"><label>More about the room
+      <textarea name="description" maxlength="500" rows="4"></textarea>
+    </label></p>
+
+    <button>Add my room</button>
+    <p class="wide" id="message" role="status"></p>
+  </form>
+
+  <footer>Prototype. Some rooms are made up.</footer>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/districts.js"></script>
+  <script src="/static/new_room.js"></script>
+</body>
+</html>
