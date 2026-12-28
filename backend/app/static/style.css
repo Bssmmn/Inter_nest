@@ -84,7 +84,7 @@ form p {
   margin: 0;
 }
 
-select, textarea, input[type="text"], input[type="number"], input[type="date"] {
+select, textarea, input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"] {
   box-sizing: border-box;
   width: 100%;
   height: 48px;
@@ -377,3 +377,22 @@ textarea {
   background: #ffd34d;
   color: #1d1034;
 }
+
+.band a:not(.button) {
+  color: var(--text);
+  font-weight: bold;
+}
+
+.hello {
+  color: #ffffff;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.quiet {
+  border: 2px solid #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+#email { overflow-wrap: anywhere; }

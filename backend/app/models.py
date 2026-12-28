@@ -88,6 +88,8 @@ class Listing(Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, server_default=func.gen_random_uuid())
+    publisher_id: Mapped[uuid.UUID | None] = mapped_column(
+    ForeignKey('student_profiles.account_id', ondelete='CASCADE', name='listing_publisher'))
     title: Mapped[str] = mapped_column(String(80))
     description: Mapped[str] = mapped_column(Text, server_default='')
     gender: Mapped[str] = mapped_column(String(10))
@@ -102,3 +104,27 @@ class Listing(Base):
     min_stay_months: Mapped[int]
     is_demo: Mapped[bool] = mapped_column(server_default='false')
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class LoginSession(Base):
+    __tablename__ = 'sessions'
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    account_id: Mapped[uuid.UUID] = mapped_column(ForeignKey('accounts.id', ondelete='CASCADE'))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+
+class PendingSignup(Base):
+    __tablename__ = 'pending_signups'
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    code_hash: Mapped[str] = mapped_column(Text)
+    tries: Mapped[int] = mapped_column(server_default='0')
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    email: Mapped[str] = mapped_column(String(254))
+    password_hash: Mapped[str] = mapped_column(Text)
+    name: Mapped[str] = mapped_column(String(80))
+    gender: Mapped[str] = mapped_column(String(10))
+    city: Mapped[str] = mapped_column(String(80))
+    university: Mapped[str] = mapped_column(String(120))

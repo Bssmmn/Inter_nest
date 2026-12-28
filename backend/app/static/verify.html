@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check your email - InterNest</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">InterNest</a>
+    <nav>
+      <a href="/find">Find a roommate</a>
+      <a href="/rooms">Find a room</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <section class="band">
+    <h1>Check your email</h1>
+    <p>We sent a 6-digit code to <strong id="email">your email</strong>. It works for 10 minutes. Look in spam too.</p>
+    <p>Wrong address or no email? <a id="other" href="/signup">Sign up again</a></p>
+  </section>
+
+  <form id="form">
+    <p><label>Your code
+      <input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    </label></p>
+    <button>Confirm</button>
+    <p class="wide" id="message" role="alert"></p>
+  </form>
+
+  <footer>Prototype. Some rooms and students are made up.</footer>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/auth.js"></script>
+</body>
+</html>

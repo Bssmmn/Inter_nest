@@ -13,6 +13,10 @@ form.addEventListener('submit', async function (event) {
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(room)
   });
+  if (response.status === 401) {
+    location.href = '/login?add-room';
+    return;
+  }
   if (!response.ok) {
     message.textContent = 'Your room was not saved. Please check your answers.';
     return;

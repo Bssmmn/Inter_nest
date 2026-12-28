@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from app.database import SessionLocal
+from app.auth import router as auth_router
 from app.matching import score_parts
 from app.models import RoommatePreferences, StudentProfile
 from app.rooms import router
@@ -14,7 +15,7 @@ from app.rooms import router
 app = FastAPI(title='InterNest API')
 app.mount('/static', StaticFiles(directory='app/static'), name='static')
 app.include_router(router)
-
+app.include_router(auth_router)
 
 class Answers(BaseModel):
     gender: str = 'woman'

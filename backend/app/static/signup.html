@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account - InterNest</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">InterNest</a>
+    <nav>
+      <a href="/find">Find a roommate</a>
+      <a href="/rooms">Find a room</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <section class="band">
+    <h1>Join the nest</h1>
+    <p>Already have an account? <a id="other" href="/login">Log in</a></p>
+  </section>
+
+  <form id="form">
+    <h2>About you</h2>
+    <p><label>First name
+      <input name="name" type="text" autocomplete="given-name" minlength="2" maxlength="80" required>
+    </label></p>
+    <p><label>I am a
+      <select name="gender">
+        <option value="woman">Woman</option>
+        <option value="man">Man</option>
+      </select>
+    </label></p>
+    <p><label>City
+      <select name="city">
+        <option>Almaty</option>
+        <option>Astana</option>
+      </select>
+    </label></p>
+    <p><label>University
+      <input name="university" type="text" minlength="2" maxlength="120" required>
+    </label></p>
+
+    <h2>Your login</h2>
+    <p><label>Email
+      <input name="email" type="email" autocomplete="email" maxlength="254" required>
+    </label></p>
+    <p><label>Password, at least 12 characters
+      <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+    </label></p>
+    <button>Create my account</button>
+    <p class="wide" id="message" role="alert"></p>
+  </form>
+
+  <footer>Prototype. Some rooms and students are made up.</footer>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in - InterNest</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">InterNest</a>
+    <nav>
+      <a href="/find">Find a roommate</a>
+      <a href="/rooms">Find a room</a>
+      <button id="theme" type="button">Dark mode</button>
+    </nav>
+  </header>
+
+  <section class="band">
+    <h1>Welcome back</h1>
+    <p>New here? <a id="other" href="/signup">Create an account</a></p>
+  </section>
+
+  <form id="form">
+    <p><label>Email
+      <input name="email" type="email" autocomplete="email" required>
+    </label></p>
+    <p><label>Password
+      <input name="password" type="password" autocomplete="current-password" required>
+    </label></p>
+    <button>Log in</button>
+    <p class="wide" id="message" role="alert"></p>
+  </form>
+
+  <footer>Prototype. Some rooms and students are made up.</footer>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/auth.js"></script>
+</body>
+</html>

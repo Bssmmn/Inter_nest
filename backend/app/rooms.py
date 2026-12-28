@@ -1,12 +1,13 @@
 """Search rooms and add a room."""
 from datetime import date
 from typing import Literal
-
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
+from sqlalchemy.orm import defer
 
+from app.auth import get_student, need_student
 from app.database import SessionLocal
 from app.models import Listing
 
@@ -39,7 +40,9 @@ def rooms_page():
 
 
 @router.get('/rooms/new')
-def new_room_page():
+def new_room_page(student=Depends(get_student)):
+    if student is None:
+        return RedirectResponse('/login?add-room')
     return FileResponse('app/static/new_room.html')
 
 
@@ -67,15 +70,16 @@ def search_rooms(
     if move_in:
         query = query.where(Listing.available_from <= move_in)
     query = query.order_by(Listing.rent, Listing.created_at).limit(50)
+    query = query.options(defer(Listing.publisher_id))
     with SessionLocal() as db:
         return db.scalars(query).all()
 
 
 @router.post('/listings', status_code=201)
-def add_room(room: NewRoom):
+def add_room(room: NewRoom, student=Depends(need_student)):
     if room.district not in DISTRICTS.get(room.city, []):
         raise HTTPException(422, 'This district is not in this city.')
     with SessionLocal() as db:
-        db.add(Listing(**room.model_dump()))
+        db.add(Listing(publisher_id=student.account_id, **room.model_dump()))
         db.commit()
     return {'status': 'saved'}
